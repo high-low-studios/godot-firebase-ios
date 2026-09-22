@@ -4,6 +4,7 @@ import SwiftGodotRuntime
     cdecl: "swift_entry_point", 
     types: [
         FirebaseCorePlugin.self,
+        FirebaseAppCheckPlugin.self,
         FirebaseAuthPlugin.self,
         FirebaseFirestorePlugin.self,
         FirebaseRemoteConfigPlugin.self,

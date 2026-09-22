@@ -7,6 +7,7 @@ var auth := preload("res://addons/GodotFirebaseiOS/modules/Auth.gd").new()
 var firestore := preload("res://addons/GodotFirebaseiOS/modules/Firestore.gd").new()
 var remote_config := preload("res://addons/GodotFirebaseiOS/modules/RemoteConfig.gd").new()
 var analytics := preload("res://addons/GodotFirebaseiOS/modules/Analytics.gd").new()
+var app_check := preload("res://addons/GodotFirebaseiOS/modules/AppCheck.gd").new()
 
 func _ready() -> void:
 	if not OS.has_feature("ios"):
@@ -23,6 +24,13 @@ func _ready() -> void:
 	else:
 		printerr("GodotFirebaseiOS: FirebaseCorePlugin not found. Ensure the GDExtension is correctly exported and enabled for iOS.")
 		return
+
+	# 1b. App Check — the provider itself was installed by initialize() above,
+	# before FirebaseApp.configure(); this only wires the token getter.
+	if ClassDB.class_exists(&"FirebaseAppCheckPlugin"):
+		var _app_check_plugin := ClassDB.instantiate(&"FirebaseAppCheckPlugin")
+		app_check._plugin = _app_check_plugin
+		app_check._connect_signals()
 
 	# 2. Auth module
 	if ClassDB.class_exists(&"FirebaseAuthPlugin"):

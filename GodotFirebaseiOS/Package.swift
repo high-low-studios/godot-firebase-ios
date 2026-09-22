@@ -17,6 +17,7 @@ let package = Package(
             name: "GodotFirebaseiOS",
             dependencies: [
                 .product(name: "SwiftGodotRuntimeStatic", package: "SwiftGodot"),
+                .product(name: "FirebaseAppCheck", package: "firebase-ios-sdk"),
                 .product(name: "FirebaseAuth", package: "firebase-ios-sdk"),
                 .product(name: "FirebaseFirestore", package: "firebase-ios-sdk"),
                 .product(name: "FirebaseRemoteConfig", package: "firebase-ios-sdk"),
