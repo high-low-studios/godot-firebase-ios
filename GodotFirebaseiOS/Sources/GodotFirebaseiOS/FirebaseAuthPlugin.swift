@@ -123,6 +123,28 @@ class FirebaseAuthPlugin: RefCounted, @unchecked Sendable {
         }
     }
 
+    // MARK: - Custom Token Auth
+
+    @Callable
+    func sign_in_with_custom_token(token: String) {
+        guard FirebaseApp.app() != nil else {
+            auth_failure.emit("Firebase not initialized")
+            return
+        }
+        Auth.auth().signIn(withCustomToken: token) { [weak self] result, error in
+            guard let self else { return }
+            Task { @MainActor in
+                if let error {
+                    let nsError = error as NSError
+                    self.auth_failure.emit("[\(nsError.code)] \(error.localizedDescription)")
+                    return
+                }
+                guard let user = result?.user else { return }
+                self.auth_success.emit(self.userToDict(user))
+            }
+        }
+    }
+
     @Callable
     func send_password_reset_email(email: String) {
         guard FirebaseApp.app() != nil else {

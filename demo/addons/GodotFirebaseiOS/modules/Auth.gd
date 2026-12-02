@@ -108,6 +108,12 @@ func send_password_reset_email(email: String) -> void:
 	if _plugin:
 		_plugin.send_password_reset_email(email)
 
+# Custom Token Auth
+
+func sign_in_with_custom_token(token: String) -> void:
+	if _plugin:
+		_plugin.sign_in_with_custom_token(token)
+
 # Auth State Listener
 
 func add_auth_state_listener() -> void:

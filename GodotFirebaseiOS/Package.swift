@@ -9,7 +9,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/migueldeicaza/SwiftGodot", revision: "48112dd50fffe01f0af78e445a16991ecdc6bc94"),
-        .package(url: "https://github.com/firebase/firebase-ios-sdk", from: "11.0.0"),
+        .package(url: "https://github.com/firebase/firebase-ios-sdk", exact: "12.19.3"),
         .package(url: "https://github.com/google/GoogleSignIn-iOS", from: "9.1.0")
     ],
     targets: [
